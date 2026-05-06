@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal - Sistema</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <div class="profile-container">
+            <img th:src="${session.rol == 'Administrador' ? '/img/admin-avatar.png' : '/img/user-avatar.png'}"
+                 alt="Perfil" class="profile-pic">
+        </div>
+        <div class="logo">TIENDA<span>PRO</span></div>
+    </div>
+    <div class="user-info">
+        Bienvenido, <b th:text="${session.usuarioLogueado}">Usuario</b>
+        (<span th:text="${session.rol}">Rol</span>)
+        <a th:href="@{/logout}" class="btn-logout">Cerrar Sesión</a>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Panel de Control</h1>
+    <div class="grid-menu">
+
+        <a th:if="${session.rol == 'Administrador'}" th:href="@{/clientes}" class="card">
+            <div class="card-icon">👦</div>
+            <h3>Clientes</h3>
+            <p>Gestionar base de datos de clientes.</p>
+        </a>
+
+        <a th:if="${session.rol == 'Administrador'}" th:href="@{/usuarios}" class="card">
+            <div class="card-icon">👨‍👩‍👦</div>
+            <h3>Usuarios</h3>
+            <p>Gestionar accesos y roles.</p>
+        </a>
+
+        <a th:href="@{/detalles}" class="card">
+            <div class="card-icon">📠</div>
+            <h3>Detalles de Venta</h3>
+            <p>Ver desglose de transacciones.</p>
+        </a>
+
+        <a th:href="@{/ventas}" class="card">
+            <div class="card-icon">💵</div>
+            <h3>Ventas</h3>
+            <p>Registro histórico de ventas.</p>
+        </a>
+
+        <a th:href="@{/productos}" class="card">
+            <div class="card-icon">🎁</div>
+            <h3>Productos</h3>
+            <p>Control de inventario y stock.</p>
+        </a>
+
+    </div>
+</main>
+</body>
+</html>
